@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Solar Adventure Pro — Games & Planets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Layers -->
+  <canvas id="bgStars"></canvas>
+  <div class="nebula"></div>
+
+  <!-- Top bar -->
+  <header class="top glass">
+    <div class="brand">🚀 <span>Solar</span> Adventure <b>PRO</b></div>
+    <nav class="nav">
+      <button class="tab-btn active" data-tab="home">Home</button>
+      <button class="tab-btn" data-tab="planets">Planets</button>
+      <button class="tab-btn" data-tab="games">Games</button>
+      <button class="tab-btn" data-tab="leaderboard">Leaderboard</button>
+    </nav>
+    <div class="right">
+      <input id="playerName" placeholder="Your name..."/>
+      <button id="themeToggle" title="Theme">🌗</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="tab active">
+      <div class="hero glass">
+        <h1 class="neon">Welcome, <span id="helloName">Explorer</span> ✨</h1>
+        <p class="lead">Play four mini‑games, explore planets in 3D, and climb the local leaderboard.</p>
+        <div class="cta">
+          <a class="btn glow" data-go="games">Start Playing</a>
+          <a class="btn outline" data-go="planets">Explore Planets</a>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feat card glass" data-go="planets">
+          <h3>🪐 3D Planets</h3>
+          <p>Open a planet card to view a live 3D sphere with texture.</p>
+        </div>
+        <div class="feat card glass" data-go="games">
+          <h3>🎮 Game Center</h3>
+          <p>Run Clicker, Reaction Test, Orbit Fly (canvas), Math Sprint.</p>
+        </div>
+        <div class="feat card glass" data-go="leaderboard">
+          <h3>🏆 Leaderboard</h3>
+          <p>Best scores saved to your browser. Reset anytime.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANETS -->
+    <section id="planets" class="tab">
+      <div class="section-head">
+        <h2>Planets</h2>
+        <input id="searchBox" placeholder="🔍 Search planet..."/>
+      </div>
+      <div id="planetGrid" class="grid"></div>
+      <p class="hint">Tip: Click a planet card to open the <b>3D viewer</b>.</p>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games" class="tab">
+      <h2>Game Center</h2>
+      <div class="grid games-grid">
+        <!-- Run Clicker -->
+        <div class="game-card glass">
+          <div class="hdr">
+            <h3>🏃 Run Clicker</h3>
+            <span class="badge">5s</span>
+          </div>
+          <p>Click as fast as you can. Timer and progress below.</p>
+          <div class="progress"><div id="runBar"></div></div>
+          <div class="game-stats">
+            <div>Score: <b id="runScore">0</b></div>
+            <button id="runStart" class="btn glow">Start</button>
+          </div>
+        </div>
+
+        <!-- Reaction Test -->
+        <div class="game-card glass">
+          <div class="hdr">
+            <h3>⚡ Reaction Test</h3>
+            <span class="badge">ms</span>
+          </div>
+          <p>Wait for <b>GO!</b>, then click immediately.</p>
+          <div class="react-area" id="reactArea">Wait...</div>
+          <div class="game-stats">
+            <div>Last: <b id="reactLast">–</b></div>
+            <div>Best: <b id="reactBest">–</b></div>
+            <button id="reactStart" class="btn glow">Ready</button>
+          </div>
+        </div>
+
+        <!-- Orbit Fly -->
+        <div class="game-card glass">
+          <div class="hdr">
+            <h3>🚀 Orbit Fly</h3>
+            <span class="badge">20s</span>
+          </div>
+          <p>Use <b>← ↑ ↓ →</b> to collect ⭐. Avoid red asteroids.</p>
+          <canvas id="orbitCanvas" width="420" height="260"></canvas>
+          <div class="game-stats">
+            <div>Score: <b id="orbitScore">0</b></div>
+            <button id="orbitStart" class="btn glow">Start</button>
+          </div>
+        </div>
+
+        <!-- Math Sprint -->
+        <div class="game-card glass">
+          <div class="hdr">
+            <h3>🔢 Math Sprint</h3>
+            <span class="badge">30s</span>
+          </div>
+          <p>Answer quickly to stack points.</p>
+          <div id="mathQ" class="math-q">3 × 4 = ?</div>
+          <input id="mathA" class="math-a" inputmode="numeric" placeholder="Answer..."/>
+          <div class="game-stats">
+            <div>Score: <b id="mathScore">0</b></div>
+            <button id="mathStart" class="btn glow">Start</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="leaderboard" class="tab">
+      <h2>Leaderboard (Local)</h2>
+      <div class="grid lb-grid">
+        <div class="glass lb-card"><h3>🏃 Run</h3><div id="bestRun">–</div></div>
+        <div class="glass lb-card"><h3>⚡ Reaction</h3><div id="bestReact">–</div></div>
+        <div class="glass lb-card"><h3>🚀 Orbit</h3><div id="bestOrbit">–</div></div>
+        <div class="glass lb-card"><h3>🔢 Math</h3><div id="bestMath">–</div></div>
+        <div class="glass lb-card total"><h3>🏆 Total</h3><div id="bestTotal">–</div></div>
+      </div>
+      <div class="lb-actions">
+        <button id="resetScores" class="btn danger">Reset Scores</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot glass">
+    <small>Made for Bexruz • Solar Adventure Pro ©</small>
+  </footer>
+
+  <!-- 3D Viewer Modal -->
+  <div id="viewer" class="viewer hidden">
+    <div class="viewer-inner glass">
+      <button id="viewerClose" class="close">✕</button>
+      <h3 id="viewerTitle">Planet</h3>
+      <canvas id="viewerCanvas"></canvas>
+      <p id="viewerInfo" class="muted"></p>
+    </div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- App -->
+  <script src="script.js"></script>
+</body>
+</html>
